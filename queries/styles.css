@@ -429,7 +429,7 @@ sc-for,sc-if{display:contents}
 .ddm .mi.on .bx{background:#0050FF;border-color:#0050FF}
 .addc{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 10px;margin:6px 0 0;border:0;background:transparent;border-radius:7px;font-size:13px;font-weight:600;color:var(--tx)}
 .addc svg{color:#0050FF}.thm.dk .addc svg{color:#8FB0FF}.addc:hover{background:var(--el)}
-.mback{position:absolute;inset:0;z-index:80;background:rgba(11,18,32,.42);display:flex;align-items:center;justify-content:center;padding:24px}
+.mback{position:fixed;inset:0;z-index:1000;background:rgba(11,18,32,.42);display:flex;align-items:center;justify-content:center;padding:24px}
 .modal{width:min(420px,100%);background:var(--panel);border:0;border-radius:14px;box-shadow:0 20px 48px -16px rgba(16,24,40,.28),0 2px 8px rgba(16,24,40,.06);display:flex;flex-direction:column;overflow:hidden}
 .modal .mhd{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-bottom:1px solid var(--bd)}
 .modal h2{margin:0;flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--tx)}
