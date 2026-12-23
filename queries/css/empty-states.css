@@ -1,0 +1,55 @@
+body{margin:0;font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#0B1220;background:#F6F7F9}
+*{box-sizing:border-box}
+.sh{width:1440px;height:900px;padding:36px 40px;display:flex;flex-direction:column;gap:20px}
+.shH{display:flex;align-items:flex-end;gap:32px}
+.shH h1{margin:0;font-size:22px;font-weight:700}
+.shH p{margin:6px 0 0;font-size:13px;line-height:1.55;color:#5B6476;max-width:700px}
+.anat{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:480px}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:12px;background:#ECEEF2;font-size:11px;font-weight:600;color:#475467;white-space:nowrap}
+.gr{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+.cd{background:#fff;border:1px solid #E2E5EA;border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cd > .chip{position:absolute;top:12px;left:12px}
+.btn{height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border:1px solid #D9DDE5;background:#fff;border-radius:8px;font:500 13px Montserrat,sans-serif;color:#1D2939;white-space:nowrap;cursor:pointer}
+.btn:hover{background:#F7F8FA;border-color:#C9CED8}
+.btn.pri{background:#0050FF;border-color:#0050FF;color:#fff;font-weight:600}
+.btn.pri:hover{background:#0044DB}
+.menu{width:280px;background:#fff;border:1px solid #E2E5EA;border-radius:10px;box-shadow:0 12px 28px rgba(16,24,40,.12),0 2px 6px rgba(16,24,40,.06)}
+.mh{padding:10px 12px 8px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5B6476;border-bottom:1px solid #EEF0F3}
+.es{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:300px;padding:10px 6px}
+.es .isoW{margin-bottom:12px}
+.esT{font-size:16px;font-weight:600;color:#0B1220}
+.esP{margin-top:6px;font-size:13px;line-height:1.55;color:#5B6476}
+.esA{margin-top:16px;display:flex;gap:8px;align-items:center}
+.es.sm{padding:18px 14px}
+.es.sm .isoW{margin-bottom:6px}
+.es.sm .esT{font-size:13px}
+.es.sm .esP{font-size:12px;margin-top:3px}
+.isoW{position:relative;display:flex;justify-content:center;line-height:0}
+.isoW::before{content:'';position:absolute;left:50%;top:50%;width:320px;height:210px;transform:translate(-50%,-50%);background-image:radial-gradient(#D9DDE5 1px,transparent 1.2px);background-size:12px 12px;-webkit-mask-image:radial-gradient(ellipse at center,#000 10%,transparent 68%);mask-image:radial-gradient(ellipse at center,#000 10%,transparent 68%);pointer-events:none}
+.isoW.sm::before{width:200px;height:130px}
+.isoS{position:relative;overflow:visible}
+.isoS .ghost,.isoS .spark{opacity:0;transition:opacity .4s}
+.isoS .ring{stroke-opacity:0;transition:stroke-opacity .4s}
+.isoS .ck{stroke-dasharray:8;stroke-dashoffset:8}
+.isoS .swing{transform-box:fill-box;transform-origin:50% 0}
+.hv:hover .isoS .float{animation:isoFloat 2.4s ease-in-out infinite}
+.hv:hover .isoS .ghost{opacity:1;animation:isoGhost 2.4s ease-in-out infinite}
+.hv:hover .isoS .ring{stroke-opacity:1;animation:isoRing 2.4s ease-in-out infinite}
+.hv:hover .isoS .rise{animation:isoRise 2.6s ease-in-out infinite}
+.hv:hover .isoS .drive{animation:isoDrive 3.2s cubic-bezier(.45,0,.3,1) infinite}
+.hv:hover .isoS .scan{animation:isoScan 3.2s ease-in-out infinite}
+.hv:hover .isoS .ck{animation:isoTick 2.4s ease-in-out infinite}
+.hv:hover .isoS .swing{animation:isoSwing 1.4s ease-in-out infinite}
+.hv:hover .isoS .pulse{animation:isoPulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.hv:hover .isoS .spark{animation:isoSpark 2.4s ease-in-out infinite}
+@keyframes isoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes isoGhost{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes isoRing{0%,100%{stroke-opacity:.25}50%{stroke-opacity:1}}
+@keyframes isoRise{0%,100%{transform:translateY(0)}45%,60%{transform:translateY(-14px)}}
+@keyframes isoDrive{0%{transform:translate(-14px,-8px);opacity:0}15%{opacity:1}70%{transform:translate(26px,15px);opacity:1}85%,100%{transform:translate(30px,17px);opacity:0}}
+@keyframes isoScan{0%,100%{transform:translate(0,0)}30%{transform:translate(18px,8px)}65%{transform:translate(-16px,6px)}}
+@keyframes isoTick{0%,20%{stroke-dashoffset:8}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:8}}
+@keyframes isoSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
+@keyframes isoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes isoSpark{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:1;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.isoS *{animation:none!important}}
