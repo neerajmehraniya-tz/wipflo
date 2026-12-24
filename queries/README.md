@@ -1,77 +1,81 @@
-# Wipflo · Queries prototype
+# Wipflo · Queries (React)
 
-Interactive prototype of the Wipflo Queries module (Taazaa Design for WIPFLI). Plain HTML, CSS and JS, no build step.
+The Wipflo Queries prototype as a React app (Vite + React 18), built from the "Queries final" designs.
 
-- `/` opens Queries with no queries yet. Create one and the sample queries load.
-- `/all-screens/` lists every preset screen.
-- Each URL below opens the prototype in that state; everything stays clickable.
+## Run it
 
-### Queries list
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build in dist/
+```
 
-- `/` · Queries
-- `/favorites` · Favorites — no favorite queries yet
-- `/shared-with-me` · Shared with me — nothing shared yet
+## Publish on GitHub Pages
 
-### Build a query
+**Option A, automatic:** push this folder to a repo's `main` branch, then in *Settings → Pages* set **Source: GitHub Actions**. `.github/workflows/deploy.yml` builds and deploys on every push.
 
-- `/new-query` · New query
-- `/new-query/choose-type` · New query — choose type
-- `/new-query/add-clauses` · New query — clauses & values
-- `/new-query/group-clauses` · New query — group clauses
-- `/new-query/save` · New query — save
-- `/query/editor` · Query editor — run in place
-- `/query/tree-editor` · Tree query — item types
-- `/query/direct-links-editor` · Direct links query — editor
+**Option B, no build:** the zip also has a ready-made build in `dist/`. Publish the contents of `dist/` as-is (any branch or folder).
 
-### Results & query actions
+The build uses relative paths, so it works at `user.github.io/` or `user.github.io/<repo>/`.
 
-- `/query/results` · Results — flat list
-- `/query/results-mixed` · Results — engagements and deliverables
-- `/query/results-tree` · Results — tree
-- `/query/results-direct-links` · Results — direct links
-- `/query/switch-favorites` · Switch favorite queries
-- `/query/switch-favorites-empty` · Switch favorites — none yet
-- `/query/menu` · Query menu
-- `/query/share` · Share query
-- `/query/rename` · Rename query
+## URLs
 
-### Bulk actions
+Routing uses the hash, so links work on GitHub Pages without server rules.
 
-- `/bulk-actions/quick-info` · Quick-info column
-- `/bulk-actions/select` · Row selection and bulk bar
-- `/bulk-actions/complete` · Mark as Complete
-- `/bulk-actions/hold` · Put WS on Hold
-- `/bulk-actions/snooze` · Snooze work items
-- `/bulk-actions/extend` · Extend deliverables
-- `/bulk-actions/delete` · Delete workstreams
-- `/bulk-actions/edit` · Edit — add fields
-- `/bulk-actions/edit-mixed` · Edit — mixed selection
-- `/bulk-actions/link-ws` · Link WS
-- `/bulk-actions/assign` · Assign — people, roles & squads
-- `/bulk-actions/assign-squad` · Assign — squad members
-- `/bulk-actions/assign-role` · Assign — empty role
-- `/bulk-actions/assign-from-menu` · Assign from the overflow menu
-- `/bulk-actions/processing` · Processing — in progress
-- `/bulk-actions/processing-done` · Processing — finished
+- `#/` opens Queries with no queries yet. Create one and the sample queries load.
+- `#/all-screens` lists every preset screen.
+- `#/components` shows the reusable components.
+- `empty-states/` is the empty-state sheet for all modules.
+- Presets, e.g. `#/new-query`, `#/query/results-tree`, `#/bulk-actions/assign`, `#/bulk-actions/assign-from-menu`, `#/navigation/collapsed`, `#/administration`. Full list in `src/routes.js`.
 
-### Navigation
+## Structure
 
-- `/navigation` · Navigation — expanded
-- `/navigation/collapsed` · Navigation — collapsed
-- `/navigation/account-menu` · Navigation — account menu
-- `/navigation/gear-menu` · Navigation — gear menu
-- `/administration` · Administration
-- `/administration/collapsed` · Administration — collapsed
-- `/my-account` · My Account
-- `/my-account/collapsed` · My Account — collapsed
+```
+src/
+  App.jsx                      routes (one per preset screen)
+  routes.js                    path, title, section and starting state for each screen
+  components/
+    ui/                        reusable building blocks
+      Button, IconButton, Modal, BulkAction, EmptyState,
+      PageFooter, StatusChip, Avatar, Spinner
+    icons/                     58 icon components (Phosphor-based), e.g. <IconComplete />
+    illustrations/             V4 isometric illustrations for empty states
+  features/queries/
+    Queries.jsx                entry: <Queries preset={…} />
+    useQueriesPage.js          hook returning the page view-model
+    logic.js                   prototype behaviour and sample data
+    QueriesPage.jsx            page shell (nav, frame, footer, overlays)
+    sections/                  SideNav, QueryListView, QueryHeader, QueryEditor,
+                               ResultsPane, ColumnsPanel, BulkBar, BulkBarOverflow,
+                               AssignmentPopover, BulkConfirmModal, EditModal,
+                               ProcessingModal, Save/Rename/Delete/Leave modals,
+                               ShareModal, ShareModalCompact
+    styles/                    page styles, split into small files
+  pages/                       AllScreens, ComponentGallery
+  lib/dc.js                    small helpers (useLogic, style parsing)
+```
 
-### Empty states across modules (V4 isometric)
+### How it fits together
 
-- `/empty-states` · Empty states across modules
+`useQueriesPage(preset)` runs the prototype logic and returns a view-model `vm`: values, lists and event handlers. Each section is a plain function component that reads from `vm`:
 
-## Files
+```jsx
+const vm = useQueriesPage({ screen: 'query', qid: 'Q9', tab: 'results' });
+return <QueriesPage vm={vm} />;
+```
 
-- `js/runtime.js` rendering runtime · `js/template-NN.js` UI template in parts · `js/logic.js` behaviour and sample data · `js/boot.js` start-up
-- `css/styles-NN.css` app styles in parts · `assets/` logos
+The UI components are independent of the Queries logic and can be used anywhere:
 
-Publish the folder contents at the root of your Pages branch. `.nojekyll` is included.
+```jsx
+import { Button, Modal, EmptyState, StatusChip } from './components/ui';
+import { QueriesIllustration } from './components/illustrations';
+
+<EmptyState
+  illustration={<QueriesIllustration />}
+  title="No queries yet"
+  description="Build a query to find engagements, workstreams, work items and deliverables by any field."
+  actions={<Button variant="primary">New query</Button>}
+/>
+```
+
+Fonts load from Google Fonts (Montserrat).
